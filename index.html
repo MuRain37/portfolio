@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>刘佳鑫 — 机器人系统软件</title>
-<meta name="description" content="刘佳鑫，2027 届人工智能本科生。ROS2 系统、遥操作与机器人学习基础设施。基于 ROS2 + MuJoCo 的双臂 VLA 模仿学习系统、办公区自主导航垃圾分类抓取与倾倒系统。" />
+          <meta name="description" content="刘佳鑫，2027 届人工智能本科生。机器人系统软件开发，主要项目包括双臂遥操作与模仿学习系统、自主导航与视觉抓取垃圾分类机器人、激光打靶小车。" />
 <meta name="theme-color" content="#fcfcfa" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="刘佳鑫 — 机器人系统软件" />
@@ -890,7 +890,7 @@
       <a href="certificates.html">证书</a>
       <a href="#contact">联系</a>
     </nav>
-    <a class="cv" href="assets/docs/Liu-Jiaxin-Resume.pdf?v=20261101" target="_blank" rel="noreferrer">简历 ↗</a>
+    <a class="cv" href="assets/docs/Liu-Jiaxin-Resume.pdf?v=20261224" target="_blank" rel="noreferrer">简历 ↗</a>
   </div>
 </header>
 
@@ -931,7 +931,7 @@
       <article class="item">
         <div class="item-head">
           <h3>深圳原动力智能 <span style="font-weight:400;color:var(--muted)">— 机器人系统软件工程师</span></h3>
-          <span class="when">2026.08 – 2026.11</span>
+          <span class="when">2026.08 – 2026.12</span>
         </div>
 
         <div class="spec">
@@ -944,8 +944,8 @@
         <ul class="points">
           <li><b>独立搭建通用遥操作系统</b>：把三类输入设备与机械臂、人形机器人、灵巧手统一接进同一套主控；重写硬件抽象层，机型以配置方式切换，新增设备只接适配层、不改主控流程。</li>
           <li><b>执行端驱动与控制</b>：完成 Sharpa、Wuji2 灵巧手驱动与运动重定向（retargeting），实现 AR5 位置模式与轴空间阻抗（柔顺）控制、刚度整定。</li>
-          <li><b>双臂 IK 选型与集成</b>：采用 Pinocchio + Pink 的 QP 求解链路，将关节限位、速度与加速度约束纳入优化，双臂实时求解、控制周期 p99 约 <b>0.3 ms</b>。</li>
-          <li><b>真机与仿真同源</b>：以统一的 JointState 接口替换内置虚拟执行端，将同一套输入与 IK 链路接入 NVIDIA Isaac Sim 与 MuJoCo，驱动仿真中的机器人与灵巧手，支持姿态回放。</li>
+          <li><b>双臂逆运动学与延迟分析</b>：使用 Pinocchio 和 Pink 求解双臂逆运动学，在二次规划中加入关节位置、速度与加速度约束。分段测量从 VR 输入到关节目标发布的延迟，区分输入传输、控制周期等待和求解耗时。</li>
+          <li><b>仿真与真机联调</b>：通过 JointState 接口在 Isaac Sim、MuJoCo 和真机上复用输入映射与双臂逆解。将仿真画面回传至 Quest 头显，接入头显与手柄的位姿追踪。</li>
           <li><b>容器化部署与数据交付</b>：系统部署于 Jetson AGX Thor 边缘平台并完成 Docker 容器化；基于 rosbag 采集多模态示范数据交付训练组，维护旧版系统、触觉反馈与灵巧手校准。</li>
         </ul>
 
@@ -965,7 +965,7 @@
     <div>
       <article class="item">
         <div class="item-head">
-          <h3>基于 ROS2 + MuJoCo 的双臂 VLA 模仿学习系统</h3>
+          <h3>基于 ROS2 与 MuJoCo 的双臂遥操作与模仿学习系统</h3>
           <span class="when">2026.08 – 2026.10</span>
         </div>
         <p class="meta-line">
@@ -974,18 +974,18 @@
           <span class="tag">Apache-2.0</span>
         </p>
         <p class="desc">
-          解决复用问题：换一种策略不必复制一套 ROS 节点，换一台机械臂不必重写一条控制链路。
-          把「遥操作采集 → 数据集 → 训练 → 闭环推理」串成一条可以重复跑通的流水线。
+          用 SO101 主臂操控仿真中的 UR5e，采集方块分类和抽屉操作的示范数据。
+          训练后的 ACT 和 SmolVLA 策略均能在 MuJoCo 中自主完成这两项任务。
         </p>
 
         <div class="flow">
-          <b>遥操作采集</b><span class="arw">→</span><b>LeRobot 数据集</b><span class="arw">→</span><b>ACT / SmolVLA / Pi0</b><span class="arw">→</span><b>MuJoCo 闭环推理</b>
+          <b>遥操作采集</b><span class="arw">→</span><b>LeRobot 数据集</b><span class="arw">→</span><b>ACT / SmolVLA</b><span class="arw">→</span><b>MuJoCo 闭环推理</b>
         </div>
 
         <ul class="points">
           <li><b>双臂仿真与主从映射</b>：在 MuJoCo 中搭建 SO101 主臂与 UR5e 的仿真环境；对 SO101 做正运动学求解，把夹爪 TCP 位姿逐轴映射到 UR5e 基座坐标系，实现绝对位姿重定向与 IK 校验。</li>
-          <li><b>统一策略运行时</b>：按 checkpoint 配置自动识别 ACT / SmolVLA / Pi0，通过机器人适配器让不同机械臂共用同一条控制链路。</li>
-          <li><b>数据闭环</b>：基于 MCAP 录制遥操作图像与关节状态并转换为 LeRobot 数据集，完成 ACT 与 SmolVLA 在方块分类、抽屉任务上的在线闭环推理。</li>
+          <li><b>多相机与关节数据同步</b>：使用 MCAP 录制图像与关节状态。各数据流采样频率不同，因此以参考消息的时间戳为基准，在设定容差内为每一路匹配时间最近的样本，再转换为 LeRobot 数据集。</li>
+          <li><b>策略部署</b>：根据模型配置自动识别 ACT、SmolVLA 和 Pi0。通过机器人适配器让不同机械臂共用 ROS2 控制节点，切换策略时无需复制节点。</li>
         </ul>
 
         <p class="stack"><span>ROS2 Jazzy</span><span>MuJoCo</span><span>LeRobot</span><span>ACT / SmolVLA / Pi0</span><span>MCAP</span></p>
@@ -1055,23 +1055,23 @@
 
       <article class="item">
         <div class="item-head">
-          <h3>办公区自主导航垃圾分类拾取与倾倒系统</h3>
+          <h3>基于 ROS2 的自主导航与视觉抓取垃圾分类机器人</h3>
           <span class="when">2025.12 – 2026.06</span>
         </div>
         <p class="meta-line">
-          <span>项目负责人</span><span class="dot">·</span>
+          <span>队长</span><span class="dot">·</span>
           <span>整车方案 / 结构 / 软件</span><span class="dot">·</span>
           <span class="tag">Apache-2.0</span>
         </p>
         <p class="desc">
-          面向办公区散落纸团、塑料瓶与小型遗落物，把整机从结构、导航、感知到抓取倾倒全部走通，
-          而不是只完成其中一段算法验证。
+          机器人在办公区自主巡航，识别并抓取纸团、塑料瓶等物品，分类投放后自动倾倒。
+          作为队长，我负责整车方案、SolidWorks 结构设计、硬件采购和 ROS2 系统集成。
         </p>
 
         <ul class="points">
-          <li><b>建图与导航</b>：ROS2 / Navigation2 / slam-toolbox，融合轮式里程计与 IMU 做 EKF 状态估计，完成办公环境建图、AMCL 定位与区域覆盖清扫逻辑；建图误差约 <b>2.5 cm</b>。</li>
-          <li><b>感知与三维定位</b>：YOLOv8-seg / OpenVINO / RealSense D435 做识别与实例分割，结合掩膜深度、相机内参反投影与 TF 恢复目标三维坐标；识别准确率约 <b>86%</b>，端侧推理效率提升约 <b>60%</b>。</li>
-          <li><b>抓取与整机联调</b>：MoveIt2 抓取 Action 流程、位姿到基座坐标转换与预抓取点规划，抓取误差约 <b>0.5 cm</b>；自研双桶分类与升降倾倒结构，完成 ROS2–STM32 下位机协议与实机联调。</li>
+          <li><b>建图与导航</b>：使用 Navigation2 和 slam-toolbox 构建二维导航系统，通过 EKF 融合轮式里程计和 IMU 数据，完成办公区建图、AMCL 定位与区域覆盖路径规划。</li>
+          <li><b>团队视觉方案</b>：团队使用 YOLOv8-seg 和 OpenVINO 在端侧完成实例分割。结合 RealSense D435 深度数据与相机内参计算目标三维坐标，再通过 TF 转换到机械臂基坐标系。</li>
+          <li><b>抓取与整车联调</b>：我集成 MoveIt 2，通过 ROS2 Action 串联预抓取规划、接近、抓取与分类投放。设计双桶分类与升降倾倒机构及 ROS2–STM32 通信协议，完成底盘、机械臂和升降机构的实机联调。</li>
         </ul>
 
         <p class="stack"><span>ROS2</span><span>Navigation2</span><span>MoveIt2</span><span>YOLOv8-seg</span><span>OpenVINO</span><span>SolidWorks</span><span>STM32</span></p>
@@ -1162,7 +1162,7 @@
         <div class="outcome">
           <div><span>获奖</span><span>中国大学生计算机设计大赛 人工智能实践赛 · 国赛二等奖</span></div>
           <div><span></span><span>全国大学生电子设计竞赛 Intel 杯嵌入式 AI 专题邀请赛 · 国赛三等奖</span></div>
-          <div><span>时间</span><span>2025.12 – 2026.06 · 项目负责人</span></div>
+          <div><span>时间</span><span>2025.12 – 2026.06 · 队长</span></div>
         </div>
 
         <p class="links">
@@ -1184,16 +1184,16 @@
     <div>
       <article class="item tight">
         <div class="item-head">
-          <h3>基于 OpenCV 与 FOC 的激光打靶小车</h3>
-          <span class="when">电赛 TI 杯 · E 题</span>
+          <h3>基于 OpenCV 与 FOC 控制的激光打靶小车</h3>
+          <span class="when">2025.07 – 2025.08</span>
         </div>
         <p class="meta-line">
-          <span>项目负责人</span><span class="dot">·</span>
+          <span>队长</span><span class="dot">·</span>
           <span>视觉闭环</span><span class="dot">·</span>
           <span class="tag">STM32 + FOC</span>
         </p>
         <p class="desc">
-          动态 ROI、透视变换与靶纸轮廓检测完成方框扫描与激光瞄准，配合卡尔曼滤波与 PID 提升追踪稳定性。
+          在全国大学生电子设计竞赛 E 题中，我负责视觉跟踪和串口通信。使用 OpenCV 进行 HSV 颜色分割和轮廓筛选，动态更新感兴趣区域，结合卡尔曼滤波与 PID 控制调节云台。实车完成自动循迹、目标跟踪与画圆。
         </p>
         <p class="stack"><span>OpenCV</span><span>STM32</span><span>FOC</span><span>PID</span><span>视觉闭环</span></p>
 
@@ -1412,7 +1412,7 @@
           <a class="cline" href="tel:+8616670719869"><span class="k">电话</span><span class="v">166 7071 9869</span></a>
           <a class="cline" href="https://github.com/MuRain37" target="_blank" rel="noreferrer"><span class="k">GitHub</span><span class="v">MuRain37</span></a>
           <a class="cline" href="certificates.html"><span class="k">证书</span><span class="v">CERTIFICATES</span></a>
-          <a class="cline" href="assets/docs/Liu-Jiaxin-Resume.pdf?v=20261101" target="_blank" rel="noreferrer"><span class="k">简历</span><span class="v">PDF</span></a>
+          <a class="cline" href="assets/docs/Liu-Jiaxin-Resume.pdf?v=20261224" target="_blank" rel="noreferrer"><span class="k">简历</span><span class="v">PDF</span></a>
         </div>
       </div>
       <p class="colophon">刘佳鑫 · 2027 届 · 湖南城市学院 人工智能</p>
